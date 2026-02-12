@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: myapp-replicaset
+  labels:
+    app: myapp
+    tier: frontend
+spec:
+  selector:
+    matchLabels:
+      app: myapp
+      env: production
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: myapp
+        env: production
+        tier: frontend
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          # resources:
+          #   requests:
+          #     cpu: "100m"
+          #     memory: "128Mi"
+          #   limits:
+          #     cpu: "200m"
+          #     memory: "256Mi"
